@@ -1,4 +1,3 @@
-
 from sqlalchemy.orm import Session
 
 from models.category import Category
@@ -8,7 +7,6 @@ from repositories.category import CategoryRepository
 
 from core.logger import logger
 from core.exceptions import ResourceExistedError, ResourceNotFoundError
-
 
 class CategoryService:
     def __init__(self, db: Session, user_id: int):

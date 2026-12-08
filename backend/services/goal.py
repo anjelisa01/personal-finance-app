@@ -1,4 +1,3 @@
-
 from sqlalchemy.orm import Session
 
 from models.goal import Goal
@@ -8,7 +7,6 @@ from core.logger import logger
 from core.exceptions import ResourceNotFoundError, ResourceExistedError
 
 from repositories.goal import GoalRepository
-
 
 class GoalService:
     def __init__(self, db: Session, user_id: int):

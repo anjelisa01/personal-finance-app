@@ -13,7 +13,6 @@ from core.logger import logger
 
 from repositories.transaction import TransactionRepository
 
-
 class TransferService:
     def __init__(self, db: Session, user_id: int):
         self.db = db
@@ -105,12 +104,6 @@ class TransactionService:
         transaction = Transaction(**payload.model_dump())
         transaction.account_id = account.id
 
-        # update account balance
-        # if transaction.transaction_type=="expense":
-        #     account.current_balance=account.current_balance - transaction.amount
-        # if transaction.transaction_type=="income":
-        #     account.current_balance=account.current_balance + transaction.amount
-
         if transaction.category_id == 0:
             transaction.category_id = None
 
@@ -169,23 +162,6 @@ class TransactionService:
             raise ResourceNotFoundError("Transaction", transaction_id)
 
         update_data = payload.model_dump(exclude_unset=True)
-
-        # if update_data["amount"]:
-        #     difference = transaction.amount - update_data["amount"]
-
-        #     if transaction.transaction_type == "income":
-        #         account.current_balance = (
-        #             account.current_balance - difference
-        #         )
-        #         logger.info(
-        #             "current balance after update : %s",
-        #             account.current_balance,
-        #         )
-
-        #     if transaction.transaction_type == "expense":
-        #         account.current_balance = (
-        #             account.current_balance + difference
-        #         )
 
         try:
             transaction = self.repository.update(

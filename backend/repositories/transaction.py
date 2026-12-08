@@ -1,10 +1,8 @@
-
 from sqlalchemy.orm import Session
 from sqlalchemy import select, text
 
 from models.transaction import Transaction
 from models.account import Account
-
 
 class TransactionRepository:
     def __init__(self, db: Session):
@@ -35,6 +33,7 @@ class TransactionRepository:
             )
         ).all()
 
+    #make an id for transfer transaction: need to be correct and use btter approach
     def get_next_transfer_id(self):
         return self.db.execute(
             text("SELECT nextval('transfer_id_seq')")

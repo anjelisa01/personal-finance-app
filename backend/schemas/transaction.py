@@ -2,11 +2,11 @@ from pydantic import BaseModel,ConfigDict,Field
 from enum import Enum
 from decimal import Decimal
 
-
 class TransactionType(str,Enum):
     EXPENSE = "expense"
     INCOME = "income"
     SAVING="transfer"
+
 class Direction(str,Enum):
     INCOMING="incoming"
     OUTGOING="outgoing"

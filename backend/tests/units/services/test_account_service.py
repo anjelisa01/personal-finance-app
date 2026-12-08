@@ -13,7 +13,6 @@ def make_service():
     service.repository = MagicMock()
     return service, db
 
-
 def test_create_account():
     service, _ = make_service()
     service.repository.get_by_name.return_value = None
@@ -38,7 +37,6 @@ def test_create_account():
     assert created.account_name == "Bni debit"
     assert created.user_id == 1
 
-
 def test_create_duplicate_account():
     service, _ = make_service()
     service.repository.get_by_name.return_value = MagicMock()
@@ -53,14 +51,12 @@ def test_create_duplicate_account():
 
     service.repository.create.assert_not_called()
 
-
 def test_read_one_account_not_found():
     service, _ = make_service()
     service.repository.get_by_id.return_value = None
 
     with pytest.raises(ResourceNotFoundError):
         service.read_one(account_id=10)
-
 
 def test_read_all_accounts():
     service, _ = make_service()
@@ -71,7 +67,6 @@ def test_read_all_accounts():
 
     assert result == accounts
     service.repository.get_all.assert_called_once_with(1)
-
 
 def test_update_account():
     service, _ = make_service()
@@ -90,7 +85,6 @@ def test_update_account():
         {"initial_balance": 50000},
     )
 
-
 def test_update_duplicate_account_name():
     service, _ = make_service()
 
@@ -107,7 +101,6 @@ def test_update_duplicate_account_name():
 
     service.repository.update.assert_not_called()
 
-
 def test_delete_account():
     service, _ = make_service()
     account = SimpleNamespace(id=10)
@@ -117,7 +110,6 @@ def test_delete_account():
 
     assert result == {"message": "deleted"}
     service.repository.delete.assert_called_once_with(account)
-
 
 def test_create_account_rolls_back_on_error():
     service, db = make_service()

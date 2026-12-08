@@ -1,15 +1,14 @@
-
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 
 from models.budget import Budget
 from models.category import Category
 
-
 class BudgetRepository:
     def __init__(self, db: Session):
         self.db = db
 
+    #is category belong to an authenticated user
     def get_category(self, user_id: int, category_id: int):
         stmt = select(Category).where(
             Category.user_id == user_id,
@@ -17,6 +16,7 @@ class BudgetRepository:
         )
         return self.db.scalar(stmt)
 
+    #is this category has a budget
     def get_by_category_id(self, category_id: int):
         stmt = select(Budget).where(
             Budget.category_id == category_id

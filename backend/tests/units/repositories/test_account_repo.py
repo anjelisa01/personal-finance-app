@@ -5,12 +5,10 @@ from sqlalchemy.orm import Session
 
 from repositories.account import AccountRepository
 
-
 def make_repo():
     db = MagicMock(spec=Session)
     repo = AccountRepository(db)
     return repo, db
-
 
 def test_get_by_name():
     repo, db = make_repo()
@@ -23,7 +21,6 @@ def test_get_by_name():
     assert result == account
     db.scalars.return_value.first.assert_called_once()
 
-
 def test_get_by_id():
     repo, db = make_repo()
     account = SimpleNamespace(id=1)
@@ -34,7 +31,6 @@ def test_get_by_id():
 
     assert result == account
     db.scalar.assert_called_once()
-
 
 def test_get_all():
     repo, db = make_repo()
@@ -50,7 +46,6 @@ def test_get_all():
     assert result == accounts
     assert len(result) == 2
 
-
 def test_create():
     repo, db = make_repo()
     account = SimpleNamespace(account_name="Bni debit")
@@ -61,7 +56,6 @@ def test_create():
     db.add.assert_called_once_with(account)
     db.commit.assert_called_once()
     db.refresh.assert_called_once_with(account)
-
 
 def test_update():
     repo, db = make_repo()
@@ -76,7 +70,6 @@ def test_update():
     db.commit.assert_called_once()
     db.refresh.assert_called_once_with(account)
 
-
 def test_delete():
     repo, db = make_repo()
     account = SimpleNamespace(id=1)
@@ -86,4 +79,3 @@ def test_delete():
     assert result is None
     db.delete.assert_called_once_with(account)
     db.commit.assert_called_once()
-    

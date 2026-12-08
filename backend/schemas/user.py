@@ -9,6 +9,7 @@ class UserBase(BaseModel):
 #Input user
 class UserCreate(UserBase):
     password:str
+    
 class UserUpdate(BaseModel):
     name:str | None = None 
     email:str | None = None

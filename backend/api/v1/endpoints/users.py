@@ -27,4 +27,3 @@ def remove_user(user_id:int=Depends(get_current_user),service: UserService = Dep
 @router.patch("/me",response_model=UserResponse)
 def edit_user(payload:UserUpdate,user_id:int=Depends(get_current_user), service: UserService = Depends(get_user_service)):
     return service.update(user_id,payload)
-

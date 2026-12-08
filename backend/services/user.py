@@ -1,4 +1,3 @@
-
 from sqlalchemy.orm import Session
 from datetime import datetime, UTC
 
@@ -10,7 +9,6 @@ from core.logger import logger
 from core.exceptions import ResourceExistedError
 
 from repositories.user import UserRepository
-
 
 class UserService:
     def __init__(self, db: Session):

@@ -6,11 +6,9 @@ from sqlalchemy.orm import Session
 
 from repositories.category import CategoryRepository
 
-
 def make_repo():
     db = MagicMock(spec=Session)
     return CategoryRepository(db), db
-
 
 def test_get_by_name():
     repo, db = make_repo()
@@ -23,7 +21,6 @@ def test_get_by_name():
     assert result == category
     db.scalars.assert_called_once()
 
-
 def test_get_by_id():
     repo, db = make_repo()
     category = MagicMock()
@@ -34,7 +31,6 @@ def test_get_by_id():
 
     assert result == category
     db.scalar.assert_called_once()
-
 
 def test_get_all():
     repo, db = make_repo()
@@ -47,7 +43,6 @@ def test_get_all():
     assert result == categories
     assert len(result) == 2
 
-
 def test_create_category():
     repo, db = make_repo()
     category = MagicMock()
@@ -58,7 +53,6 @@ def test_create_category():
     db.add.assert_called_once_with(category)
     db.commit.assert_called_once()
     db.refresh.assert_called_once_with(category)
-
 
 def test_update_category():
     repo, db = make_repo()
@@ -71,7 +65,6 @@ def test_update_category():
     db.commit.assert_called_once()
     db.refresh.assert_called_once_with(category)
 
-
 def test_delete_category():
     repo, db = make_repo()
     category = MagicMock()
@@ -81,4 +74,3 @@ def test_delete_category():
     assert result is None
     db.delete.assert_called_once_with(category)
     db.commit.assert_called_once()
-

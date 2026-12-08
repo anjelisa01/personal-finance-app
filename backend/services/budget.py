@@ -1,4 +1,3 @@
-
 from sqlalchemy.orm import Session
 
 from models.budget import Budget
@@ -8,7 +7,6 @@ from repositories.budget import BudgetRepository
 
 from core.logger import logger
 from core.exceptions import ResourceNotFoundError
-
 
 class BudgetService:
     def __init__(self, db: Session, user_id: int):

@@ -75,7 +75,8 @@ def created_budget(authenticated_client,created_category):
     category_id=created_category['id']
     payload={
             "amount": 200,
-            "period":"monthly"
+            "period":"monthly",
+            "category_id":category_id
     }
     response=authenticated_client.post(
         f"/api/v1/categories/{category_id}/budget",
@@ -87,13 +88,14 @@ def created_budget(authenticated_client,created_category):
 #bare minimum transaction
 #authenticated client - make category - make budget
 @pytest.fixture
-def created_transaction(authenticated_client,created_account,):
+def created_transaction(authenticated_client,created_account,created_category):
     account_id=created_account['id']
+    category_id=created_category['id']
     payload={
             "title": "test_fixture_created_transaction_minimal",
             "amount": 500,
             "note": "a test transaction",
-            "category_id": 0, #no category
+            "category_id": category_id, #no category
             "transaction_type": "expense",
             # "transfer_id": 0, #not a transfer
             # "transfer_direction": "incoming" #not a transfer
@@ -159,7 +161,6 @@ def authenticated_client():
 #     autoflush=False,
 #     bind=test_engine
 # )
-
 
 # from main import app
 # from database import Base

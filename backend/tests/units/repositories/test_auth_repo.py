@@ -6,7 +6,6 @@ from sqlalchemy.orm import Session
 
 from repositories.auth import AuthRepository
 
-
 def test_get_user_by_email_found():
     db = MagicMock(spec=Session)
     repo = AuthRepository(db)

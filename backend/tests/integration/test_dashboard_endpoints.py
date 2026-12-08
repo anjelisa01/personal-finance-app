@@ -1,3 +1,7 @@
+'''
+i use non empty user and empty user. change them in conftest authenticated user
+'''
+
 #LATEST 10
 def test_read_last_10_transaction_success(authenticated_client):
     response=authenticated_client.get(

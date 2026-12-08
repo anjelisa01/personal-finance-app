@@ -1,10 +1,11 @@
-def test_create_transaction_minimum(authenticated_client,created_account):
+def test_create_transaction_minimum(authenticated_client,created_account,created_category):
     account_id=created_account['id']
+    category_id=created_category['id']
     payload={
             "title": "test_fixture_created_transaction_minimal",
             "amount": 500,
             "note": "a test transaction",
-            "category_id": 0, #no category
+            "category_id":category_id, #no category
             "transaction_type": "expense",
             # "transfer_id": 0, #not a transfer
             # "transfer_direction": "incoming" #not a transfer

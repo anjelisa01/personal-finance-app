@@ -1,3 +1,4 @@
+#i did change so the budget by default (only) set as monthly for simplicty sake
 from pydantic import BaseModel
 from decimal import Decimal
 

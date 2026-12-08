@@ -18,12 +18,10 @@ def get_all_categories(service:CategoryService=Depends(get_category_service)):
 def get_one_category(category_id:int,service:CategoryService=Depends(get_category_service)):  
     return service.read_one(category_id)
 
-#Update 
 @router.patch("/{category_id}",response_model=CategoryResponse)
 def edit_category(category_id:int,payload:CategoryUpdate,service:CategoryService=Depends(get_category_service)):
     return service.update(category_id,payload)
-
-#delete 
+ 
 @router.delete("/{category_id}")  
 def remove_category(category_id:int,service:CategoryService=Depends(get_category_service)):
     return service.delete(category_id)

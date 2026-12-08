@@ -1,4 +1,3 @@
-
 from sqlalchemy.orm import Session
 
 from schemas.auth import UserLogin
@@ -7,7 +6,6 @@ from repositories.auth import AuthRepository
 from core.security import verify_password, create_access_token
 from core.logger import logger
 from core.exceptions import AuthFailedCredential
-
 
 class AuthService:
     def __init__(self, db: Session):

@@ -1,22 +1,27 @@
 from sqlalchemy.orm import Session
 from repositories.dashboard import DashboardRepo
 
-from core.logger import logger
 class DashboardService:
     def __init__(self, db: Session, user_id: int):
         self.db = db
         self.user_id = user_id
         self.repository = DashboardRepo(db)
+
     def read_last_10_transactions(self):
         return self.repository.get_last_10_transactions(self.user_id)
+    
     def read_money_flow(self,month):        
         return self.repository.money_flow(self.user_id,month)
+    
     def read_total_all(self,month):
         return self.repository.total_all(self.user_id,month)
+    
     def read_categories_summary(self,month):
         return self.repository.categories_summary(self.user_id,month)
+    
     def read_budget_spending(self,month):
         return self.repository.budget_spending(self.user_id,month)
+    
     def read_account_status(self):
         return self.repository.account_status(self.user_id)
 

@@ -7,7 +7,6 @@ from schemas.account import AccountBase, AccountUpdate,AccountResponse
 from schemas.auth import UserLogin
 from schemas.budget import BudgetBase, BudgetUpdate, Period
 from schemas.category import CategoryBase, CategoryResponse,CategoryType
-from schemas.dashboard import DashboardSummary
 from schemas.goal import GoalBase, GoalResponse, GoalUpdate
 from schemas.transaction import TransactionAdd, TransactionUpdate, TransactionResponse, Transfer,TransactionType, Direction
 from schemas.user import UserCreate, UserUpdate, UserResponse
@@ -145,10 +144,7 @@ def test_category_response():
         category_type="income",
     )
     assert category.id == 1
-#=============================================dashboard
-def test_dashboard_summary():
-    summary = DashboardSummary(expenses=Decimal("250000"))
-    assert summary.expenses == Decimal("250000")
+
 #=============================================auth
 def test_user_login_valid():
     user = UserLogin(email="alice@example.com", password="123")

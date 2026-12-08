@@ -1,4 +1,3 @@
-
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 
@@ -37,7 +36,6 @@ class AccountRepository:
     def update(self, account: Account, update_data: dict):
         for field, value in update_data.items():
             setattr(account, field, value)
-
         self.db.commit()
         self.db.refresh(account)
         return account

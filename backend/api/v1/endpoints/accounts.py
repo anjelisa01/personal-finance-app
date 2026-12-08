@@ -3,7 +3,6 @@ from fastapi import APIRouter,Depends
 
 #schema and service and its dependency
 from schemas.account import AccountBase,AccountResponse,AccountUpdate
-# from service.account_service import AccountService
 from services.account import AccountService
 from dependencies.services import get_account_service
 

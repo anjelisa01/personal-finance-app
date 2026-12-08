@@ -5,11 +5,9 @@ from sqlalchemy.orm import Session
 
 from repositories.goal import GoalRepository
 
-
 def make_repo():
     db = MagicMock(spec=Session)
     return GoalRepository(db), db
-
 
 def test_get_by_name():
     repo, db = make_repo()
@@ -22,7 +20,6 @@ def test_get_by_name():
     assert result == goal
     db.scalars.assert_called_once()
 
-
 def test_get_by_id():
     repo, db = make_repo()
     goal = MagicMock()
@@ -33,7 +30,6 @@ def test_get_by_id():
 
     assert result == goal
     db.scalar.assert_called_once()
-
 
 def test_get_all():
     repo, db = make_repo()
@@ -46,7 +42,6 @@ def test_get_all():
     assert result == goals
     assert len(result) == 2
 
-
 def test_create_goal():
     repo, db = make_repo()
     goal = MagicMock()
@@ -57,7 +52,6 @@ def test_create_goal():
     db.add.assert_called_once_with(goal)
     db.commit.assert_called_once()
     db.refresh.assert_called_once_with(goal)
-
 
 def test_update_goal():
     repo, db = make_repo()
@@ -72,7 +66,6 @@ def test_update_goal():
     assert result == goal
     db.commit.assert_called_once()
     db.refresh.assert_called_once_with(goal)
-
 
 def test_delete_goal():
     repo, db = make_repo()

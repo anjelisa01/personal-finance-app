@@ -1,9 +1,7 @@
-
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 
 from models.goal import Goal
-
 
 def get_goal_name(db: Session, user_id: int, goal_name: str):
     stmt = select(Goal).where(
@@ -11,7 +9,6 @@ def get_goal_name(db: Session, user_id: int, goal_name: str):
         Goal.goal_name == goal_name,
     )
     return db.scalars(stmt).first()
-
 
 class GoalRepository:
     def __init__(self, db: Session):

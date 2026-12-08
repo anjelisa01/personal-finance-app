@@ -1,9 +1,7 @@
-
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 
 from models.category import Category
-
 
 class CategoryRepository:
     def __init__(self, db: Session):

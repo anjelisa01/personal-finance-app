@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 from enum import Enum
-from sqlalchemy import Enum as SQLEnum
+
 class CategoryType(str,Enum):
     EXPENSE = "expense"
     INCOME = "income"

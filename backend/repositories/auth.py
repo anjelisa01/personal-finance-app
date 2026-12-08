@@ -1,9 +1,7 @@
-
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 
 from models.user import User
-
 
 class AuthRepository:
     def __init__(self, db: Session):
