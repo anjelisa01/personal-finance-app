@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from api.v1.endpoints import auth,users,transactions,accounts,categories,goals,budgets,dashboard
+from api.v1.endpoints import auth,users,transactions,accounts,categories,goals,budgets,dashboard  #,new_dashboard
 
 api_router = APIRouter()
 
@@ -49,3 +49,10 @@ api_router.include_router(
     prefix="/dashboard",
     tags=["dashboard"]
 )
+
+
+# api_router.include_router(
+#     new_dashboard.router,
+#     prefix="/new_dashboard",
+#     tags=["new_dashboard"]
+# )

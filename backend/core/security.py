@@ -23,11 +23,8 @@ def verify_password(db:Session,password:str,hashed_password:str):
 #--------------------------JWT creation----------------------------
 from jose import jwt,JWTError
 from datetime import datetime,timedelta
-import os 
-from dotenv import load_dotenv
-load_dotenv()
-SECRET_KEY=os.getenv("SECRET_KEY")
-
+from config import settings
+SECRET_KEY = settings.SECRET_KEY
 def create_access_token(data:dict):
     to_encode=data.copy()
     expire=datetime.now()+timedelta(minutes=30)

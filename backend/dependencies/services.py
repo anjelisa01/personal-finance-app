@@ -8,6 +8,7 @@ from services.auth import AuthService
 from services.budget import BudgetService
 from services.category import CategoryService
 from services.transaction import TransactionService
+from services.dashboard import DashboardService
 
 from dependencies.auth import get_current_user
 from dependencies.database import get_db
@@ -33,3 +34,6 @@ def get_budget_service(db: Session = Depends(get_db),user_id:int=Depends(get_cur
 
 def get_transaction_service(db: Session = Depends(get_db),user_id:int=Depends(get_current_user)):
     return TransactionService(db,user_id)
+
+def get_dashboard_service(db: Session = Depends(get_db),user_id:int=Depends(get_current_user)):
+    return DashboardService(db,user_id)
