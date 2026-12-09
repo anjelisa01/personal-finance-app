@@ -3,27 +3,27 @@
 A rest-API backend for managing Personal Finance. Built using python FastAPI and PostgreSQL via neon. Entirely developed using github's Codespace.
 
 ## Overview
-This is a personal project on FastAPI backend, i designed the database schema, the API, and the frontend (still unfinished).  
+This is a personal project on FastAPI backend, i designed the database schema and the API.
 The project was built first with just one resource "user", after this user is connected and available then i add authentication, then i add more resources and revise and add more features as the project grow. 
 
 I follow the clean architecture style so the project can be maintained and scale as needed.  
 
 There's /frontend folder in the project's repo, that contains UI using streamlit, it's still unfinished and part of the further improvement of the application.  
 
-For the testing, i did integration testing where i test the endpoints which including the services, the pydantic schemas, and sqlalchemy models (all have to be functional for the test to success). Currently i do not have unit testing.
+**Testing:** I perform unit test for my pydantic schema, repositories and services, while integration test perform for every endpoints.
 
-I was planning to deployed via Railway or Render but it required card information which i cannot provide, thus here i present my API using static page of my Swagger UI.
+**Deployement:** this backend app hasn't deployed yet. you can test and run this with installing it. 
 
-There's a lot to improve here to make the application smoother, safer and more robust. Also adding frontend, docker and deployment.
+**Improvement:** There's a lot to improve here to make the application smoother, safer and more robust. Also adding frontend, docker and deployment.
 
 ## Database Schema
-For the ERD image, check file [Database ERD](Database%20ERD.png).
+For the ERD image, check file [Database ERD](ERD-personal_finance_app.png).
 More explanation on database schema, check file [Database Schema](database.md).
 
 ## API documentation
 https://anjelisa01.github.io/swagger-docs/
 
-The server is NOT deployed, above link is a static page of the swagger UI for the API
+The server is NOT deployed, above link is a static page of the swagger UI for the API, so you can see the endpoints.
 
 ## Features:
 - Secure user authentication with signup and login
@@ -35,9 +35,10 @@ The server is NOT deployed, above link is a static page of the swagger UI for th
   - Categories
   - Transactions
   - Budgets
+- Dashboard endpointt for aggregated data, with filtering.
 - Full CRUD operations for all user-owned resources
 - Protected routes accessible only to authenticated users
-- Integration testing using Pytest
+- Unit and integration testing using Pytest
 
 ## Tech Stacks
 - FastAPI
@@ -53,11 +54,13 @@ PersonalFinanceApp/
 |     api/  
 |     dependecies/  
 |     core/  
-|     models/  
+|     models/
+|     repositories/
 |     schemas/  
 |     services/  
 |     tests/  
-|     main.py  
+|     main.py
+|     config.py
 ```
 
 ## How to install
@@ -86,5 +89,4 @@ uvicorn app.main:app --reload
 
 ## Future Improvement
 - Deployment so it can be access live
-- Add /dashboard endpoint
-- Add Financial Goals Tracking feature
+- Add Transfer and Financial Goals Tracking feature
