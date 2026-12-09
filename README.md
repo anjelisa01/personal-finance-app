@@ -18,7 +18,7 @@ There's /frontend folder in the project's repo, that contains UI using streamlit
 
 ## Database Schema
 For the ERD image, check file [Database ERD](ERD-personal_finance_app.png).
-More explanation on database schema, check file [Database Schema](database.md).
+More explanation on database schema, check file [Database Schema](database_explanation.md).
 
 ## API documentation
 https://anjelisa01.github.io/swagger-docs/
